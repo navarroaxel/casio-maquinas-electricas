@@ -1,0 +1,480 @@
+1→S:1→Y
+ClrText
+Locate 1,1,"DATOS"
+Locate 3,2,"NUEVOS¹"
+Locate 3,3,"SEGUIR GUARDADOS²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→A
+If A=1:Then
+{0,0,0,0,0,0,0}→List 1
+IfEnd
+While 1=1
+1→R:1→Y
+ClrText
+Locate 3,1,"PLACA¹"
+Locate 3,2,"ENSAYO VACIO²"
+Locate 3,3,"ENSAYO CORTOCIRC³"
+Locate 3,4,"CARGA⁴"
+Locate 3,5,"REND MAXIMO⁵"
+Locate 3,6,"INVERSOS⁶"
+Locate 3,7,"SALIR⁰"
+While Y=1
+Locate 1,1," ":Locate 1,2," ":Locate 1,3," ":Locate 1,4," ":Locate 1,5," ":Locate 1,6," ":Locate 1,7," "
+Locate 1,R+0,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then R–1→R:IfEnd
+If W=37:Then R+1→R:IfEnd
+If R<1:Then 7→R:IfEnd
+If R>7:Then 1→R:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→R:0→Y:IfEnd
+If W=62:Then 2→R:0→Y:IfEnd
+If W=52:Then 3→R:0→Y:IfEnd
+If W=73:Then 4→R:0→Y:IfEnd
+If W=63:Then 5→R:0→Y:IfEnd
+If W=53:Then 6→R:0→Y:IfEnd
+If W=71:Then 7→R:0→Y:IfEnd
+If W=47:Then 7→R:0→Y:IfEnd
+WhileEnd
+R→O
+If R=7:Then 0→O:IfEnd
+If O=0:Then Stop:IfEnd
+If O>1:Then
+If List 1[1]=0:Then
+ClrText
+Locate 1,3,"PRIMERO LA PLACA"
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+1→O
+IfEnd
+IfEnd
+If O>3:Then
+If O<6:Then
+If List 1[4]=0:Then
+ClrText
+Locate 1,3,"FALTA ENSAYO VACIO"
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+2→O
+IfEnd
+If O>3:Then
+If List 1[6]=0:Then
+ClrText
+Locate 1,3,"FALTA ENSAYO CC"
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+3→O
+IfEnd
+IfEnd
+IfEnd
+IfEnd
+If O=1:Then
+ClrText
+"SN KVA"?→A
+"U1N V"?→B
+"U2N V"?→C
+A×1000→A
+A→List 1[1]:B→List 1[2]:C→List 1[3]
+ClrText
+Locate 1,1,"I1N A"
+Locate 10,1,Intg (A÷B×100+0.5)÷100
+Locate 1,2,"I2N A"
+Locate 10,2,Intg (A÷C×100+0.5)÷100
+Locate 1,3,"U1N/U2N"
+Locate 10,3,Intg (B÷C×10000+0.5)÷10000
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If O=2:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"ENSAYO VACIO"
+Locate 3,2,"MEDIDO EN AT¹"
+Locate 3,3,"MEDIDO EN BT²"
+Locate 3,4,"P0 E I0 EN %³"
+While Y=1
+Locate 1,2," ":Locate 1,3," ":Locate 1,4," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 3→S:IfEnd
+If S>3:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=52:Then 3→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→T
+If T>0:Then
+List 1[3]→U
+If T=1:Then List 1[2]→U:IfEnd
+List 1[1]÷U→J
+U×U÷List 1[1]→Z
+If T<3:Then
+"U0 V (0=UN)"?→A
+"I0 A"?→B
+"P0 W"?→C
+If A=0:Then U→A:IfEnd
+U÷A→K
+C×K×K÷List 1[1]→G
+B×K÷J→Y
+IfEnd
+If T=3:Then
+"P0 %"?→C
+"I0 %"?→B
+C÷100→G
+B÷100→Y
+IfEnd
+√(Abs (Y×Y–G×G))→M
+0→F:0→R:0→X
+If Y>0:Then G÷Y→F:IfEnd
+If G>0:Then Z÷G→R:IfEnd
+If M>0:Then Z÷M→X:IfEnd
+G→List 1[4]:Y→List 1[5]
+ClrText
+Locate 1,1,"P0 W"
+Locate 10,1,Intg (G×List 1[1]×100+0.5)÷100
+Locate 1,2,"I0 A"
+Locate 10,2,Intg (Y×J×100+0.5)÷100
+Locate 1,3,"GP PU"
+Locate 10,3,Intg (G×10000+0.5)÷10000
+Locate 1,4,"BM PU"
+Locate 10,4,Intg (M×10000+0.5)÷10000
+Locate 1,5,"COS FI0"
+Locate 10,5,Intg (F×10000+0.5)÷10000
+Locate 1,6,"RP OHM"
+Locate 10,6,Intg (R×100+0.5)÷100
+Locate 1,7,"XM OHM"
+Locate 10,7,Intg (X×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+If O=3:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"ENSAYO CC"
+Locate 3,2,"MEDIDO EN AT¹"
+Locate 3,3,"MEDIDO EN BT²"
+Locate 3,4,"UCC Y PCC EN %³"
+While Y=1
+Locate 1,2," ":Locate 1,3," ":Locate 1,4," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 3→S:IfEnd
+If S>3:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=52:Then 3→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→T
+If T>0:Then
+List 1[3]→U
+If T=1:Then List 1[2]→U:IfEnd
+List 1[1]÷U→J
+U×U÷List 1[1]→Z
+If T<3:Then
+"UCC V"?→A
+"ICC A (0=IN)"?→B
+"PCC W"?→C
+If B=0:Then J→B:IfEnd
+J÷B→K
+A×K÷U→D
+C×K×K÷List 1[1]→E
+IfEnd
+If T=3:Then
+"UCC %"?→A
+"PCC %"?→C
+A÷100→D
+C÷100→E
+IfEnd
+√(Abs (D×D–E×E))→M
+0→F
+If D>0:Then E÷D→F:IfEnd
+E→List 1[6]:M→List 1[7]
+ClrText
+Locate 1,1,"UCC %"
+Locate 10,1,Intg (D×100×100+0.5)÷100
+Locate 1,2,"URCC %"
+Locate 10,2,Intg (E×100×100+0.5)÷100
+Locate 1,3,"UXCC %"
+Locate 10,3,Intg (M×100×100+0.5)÷100
+Locate 1,4,"COS FICC"
+Locate 10,4,Intg (F×10000+0.5)÷10000
+Locate 1,5,"PCC W"
+Locate 10,5,Intg (E×List 1[1]×100+0.5)÷100
+Locate 1,6,"RE OHM"
+Locate 10,6,Intg (E×Z×10000+0.5)÷10000
+Locate 1,7,"XE OHM"
+Locate 10,7,Intg (M×Z×10000+0.5)÷10000
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+If O=4:Then
+ClrText
+"C=I2/I2N (0=1)"?→A
+If A=0:Then 1→A:IfEnd
+"COS FI"?→B
+1→S:1→Y
+ClrText
+Locate 1,1,"CARGA"
+Locate 3,2,"INDUCTIVA¹"
+Locate 3,3,"CAPACITIVA²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→Z
+1→F
+If Z=2:Then –1→F:IfEnd
+√(Abs (1–B×B))×F→D
+List 1[6]→E:List 1[7]→M
+E×A+B→G
+M×A+D→H
+√(G×G+H×H)–1→N
+B×A→P
+P÷(P+E×A×A+List 1[4])→Q
+ClrText
+Locate 1,1,"DELTA %"
+Locate 10,1,Intg (N×100×100+0.5)÷100
+Locate 1,2,"U2 V"
+Locate 10,2,Intg (List 1[3]÷(1+N)×100+0.5)÷100
+Locate 1,3,"I2 A"
+Locate 10,3,Intg (A×List 1[1]÷List 1[3]×100+0.5)÷100
+Locate 1,4,"P2 W"
+Locate 10,4,Intg (P×List 1[1]×100+0.5)÷100
+Locate 1,5,"ETA %"
+Locate 10,5,Intg (Q×100×100+0.5)÷100
+Locate 1,6,"PFE W"
+Locate 10,6,Intg (List 1[4]×List 1[1]×100+0.5)÷100
+Locate 1,7,"PCU W"
+Locate 10,7,Intg (E×A×A×List 1[1]×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If O=5:Then
+ClrText
+"COS FI"?→B
+√(List 1[4]÷List 1[6])→C
+B×C→P
+P÷(P+2×List 1[4])→Q
+ClrText
+Locate 1,1,"C OPT"
+Locate 10,1,Intg (C×10000+0.5)÷10000
+Locate 1,2,"I2 A"
+Locate 10,2,Intg (C×List 1[1]÷List 1[3]×100+0.5)÷100
+Locate 1,3,"P2 W"
+Locate 10,3,Intg (P×List 1[1]×100+0.5)÷100
+Locate 1,4,"ETAMAX %"
+Locate 10,4,Intg (Q×100×100+0.5)÷100
+Locate 1,5,"PFE=PCU"
+Locate 10,5,Intg (List 1[4]×List 1[1]×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If O=6:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"INVERSOS"
+Locate 3,2,"DESDE ETA MAX¹"
+Locate 3,3,"DOS RENDIMIENTOS²"
+Locate 3,4,"C PARA REGULACION³"
+While Y=1
+Locate 1,2," ":Locate 1,3," ":Locate 1,4," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 3→S:IfEnd
+If S>3:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=52:Then 3→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→T
+0→V
+If T=1:Then
+ClrText
+"ETA MAX %"?→A
+"C DEL ETA MAX"?→B
+"COS FI"?→C
+A÷100→A
+B×C×(1÷A–1)÷2→G
+G÷(B×B)→H
+1→V
+IfEnd
+If T=2:Then
+ClrText
+"ETA1 %"?→A
+"C1"?→B
+"COS FI1"?→C
+"ETA2 %"?→D
+"C2"?→E
+"COS FI2"?→F
+B×C×(100÷A–1)→I
+E×F×(100÷D–1)→J
+(I–J)÷(B×B–E×E)→H
+I–B×B×H→G
+1→V
+IfEnd
+If V=1:Then
+ClrText
+"UCC % (0=NO)"?→A
+G→List 1[4]:H→List 1[6]
+0→M
+If A>0:Then √(Abs (A×A÷10000–H×H))→M:IfEnd
+M→List 1[7]
+ClrText
+Locate 1,1,"P0 PU"
+Locate 10,1,Intg (G×10000+0.5)÷10000
+Locate 1,2,"PCC PU"
+Locate 10,2,Intg (H×10000+0.5)÷10000
+Locate 1,3,"P0 W"
+Locate 10,3,Intg (G×List 1[1]×100+0.5)÷100
+Locate 1,4,"PCC W"
+Locate 10,4,Intg (H×List 1[1]×100+0.5)÷100
+Locate 1,5,"UXCC PU"
+Locate 10,5,Intg (M×10000+0.5)÷10000
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If T=3:Then
+If List 1[6]=0:Then
+ClrText
+Locate 1,3,"FALTA ENSAYO CC"
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If List 1[6]>0:Then
+ClrText
+"DELTA %"?→A
+"COS FI"?→B
+1→S:1→Y
+ClrText
+Locate 1,1,"CARGA"
+Locate 3,2,"INDUCTIVA¹"
+Locate 3,3,"CAPACITIVA²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→Z
+1→F
+If Z=2:Then –1→F:IfEnd
+√(Abs (1–B×B))×F→D
+List 1[6]→E:List 1[7]→M
+E×E+M×M→N
+E×B+M×D→G
+1+A÷100→H
+1–H×H→H
+G×G–N×H→C
+If C<0:Then
+ClrText
+Locate 1,3,"SIN SOLUCION"
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+0→N
+IfEnd
+If N>0:Then
+(√(C)–G)÷N→C
+ClrText
+Locate 1,1,"C"
+Locate 10,1,Intg (C×10000+0.5)÷10000
+Locate 1,2,"I2 A"
+Locate 10,2,Intg (C×List 1[1]÷List 1[3]×100+0.5)÷100
+Locate 1,3,"S2 VA"
+Locate 10,3,Intg (C×List 1[1]×100+0.5)÷100
+Locate 1,4,"P2 W"
+Locate 10,4,Intg (C×B×List 1[1]×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+IfEnd
+IfEnd
+WhileEnd

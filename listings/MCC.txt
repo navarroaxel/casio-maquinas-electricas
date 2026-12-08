@@ -1,0 +1,434 @@
+1→S:1→Y
+ClrText
+Locate 1,1,"DATOS"
+Locate 3,2,"NUEVOS¹"
+Locate 3,3,"SEGUIR GUARDADOS²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→A
+If A=1:Then
+{0,0,0,0,0,0,0,0,0}→List 1
+IfEnd
+While 1=1
+1→R:1→Y
+ClrText
+Locate 3,1,"DATOS MOTOR¹"
+Locate 3,2,"MOTOR DERIV²"
+Locate 3,3,"NUEVO PUNTO³"
+Locate 3,4,"TENSION REDUC⁴"
+Locate 3,5,"ARRANQUE⁵"
+Locate 3,6,"MOTOR SERIE⁶"
+Locate 3,7,"GEN COMPUESTO⁷"
+While Y=1
+Locate 1,1," ":Locate 1,2," ":Locate 1,3," ":Locate 1,4," ":Locate 1,5," ":Locate 1,6," ":Locate 1,7," "
+Locate 1,R+0,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then R–1→R:IfEnd
+If W=37:Then R+1→R:IfEnd
+If R<1:Then 7→R:IfEnd
+If R>7:Then 1→R:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→R:0→Y:IfEnd
+If W=62:Then 2→R:0→Y:IfEnd
+If W=52:Then 3→R:0→Y:IfEnd
+If W=73:Then 4→R:0→Y:IfEnd
+If W=63:Then 5→R:0→Y:IfEnd
+If W=53:Then 6→R:0→Y:IfEnd
+If W=74:Then 7→R:0→Y:IfEnd
+If W=71:Then 0→R:0→Y:IfEnd
+If W=47:Then 0→R:0→Y:IfEnd
+WhileEnd
+R→O
+If O=0:Then Stop:IfEnd
+If O>1:Then
+If O<6:Then
+If List 1[1]=0:Then
+ClrText
+Locate 1,3,"PRIMERO LOS DATOS"
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+1→O
+IfEnd
+IfEnd
+IfEnd
+If O>2:Then
+If O<5:Then
+If List 1[9]=0:Then
+ClrText
+Locate 1,3,"FALTA MOTOR DERIV"
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+2→O
+IfEnd
+IfEnd
+IfEnd
+If O=1:Then
+ClrText
+"U V"?→A
+"RA OHM"?→B
+"RF OHM"?→C
+"DU ESCOB V (0)"?→D
+"PROT W (0)"?→E
+"PADIC W (0)"?→F
+A→List 1[1]:B→List 1[2]:C→List 1[3]
+D→List 1[4]:E→List 1[5]:F→List 1[6]
+0→List 1[7]:0→List 1[8]:0→List 1[9]
+ClrText
+Locate 1,3,"DATOS GUARDADOS"
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If O=2:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"MOTOR DERIVACION"
+Locate 3,2,"I DE LINEA¹"
+Locate 3,3,"IA DE ARMADURA²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→T
+If T>0:Then
+ClrText
+If T=1:Then "I LINEA A"?→A:IfEnd
+If T=2:Then "IA ARMADURA A"?→A:IfEnd
+"N RPM"?→B
+List 1[1]→U:List 1[2]→R
+U÷List 1[3]→F
+A→L:A–F→J
+If T=2:Then A→J:A+F→L:IfEnd
+U–J×R–List 1[4]→E
+B×6.28318530717959÷60→K
+E×J→M
+M–List 1[5]–List 1[6]→P
+U×L→Q
+E÷K→D
+B→List 1[7]:J→List 1[8]:E→List 1[9]
+ClrText
+Locate 1,1,"IF A"
+Locate 10,1,Intg (F×100+0.5)÷100
+Locate 1,2,"IA A"
+Locate 10,2,Intg (J×100+0.5)÷100
+Locate 1,3,"I A"
+Locate 10,3,Intg (L×100+0.5)÷100
+Locate 1,4,"E V"
+Locate 10,4,Intg (E×100+0.5)÷100
+Locate 1,5,"KFI VS"
+Locate 10,5,Intg (D×10000+0.5)÷10000
+Locate 1,6,"PIN W"
+Locate 10,6,Intg (Q×100+0.5)÷100
+Locate 1,7,"PEM W"
+Locate 10,7,Intg (M×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+ClrText
+Locate 1,1,"PEJE W"
+Locate 10,1,Intg (P×100+0.5)÷100
+Locate 1,2,"TE NM"
+Locate 10,2,Intg (M÷K×100+0.5)÷100
+Locate 1,3,"T UTIL NM"
+Locate 10,3,Intg (P÷K×100+0.5)÷100
+Locate 1,4,"ETA %"
+Locate 10,4,Intg (P÷Q×100×100+0.5)÷100
+Locate 1,5,"PCU A W"
+Locate 10,5,Intg (R×J×J×100+0.5)÷100
+Locate 1,6,"PEXC W"
+Locate 10,6,Intg (U×F×100+0.5)÷100
+Locate 1,7,"PESC W"
+Locate 10,7,Intg (List 1[4]×J×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+If O=3:Then
+ClrText
+"IA NUEVA (0=IGUAL)"?→A
+If A=0:Then List 1[8]→A:IfEnd
+"R ADIC OHM (0)"?→B
+List 1[1]→U
+U÷List 1[3]→F
+U–List 1[4]–A×(List 1[2]+B)→E
+List 1[7]×E÷List 1[9]→N
+List 1[9]÷(List 1[7]×6.28318530717959÷60)×A→C
+E×A→M
+M–List 1[5]–List 1[6]→P
+A+F→L
+ClrText
+Locate 1,1,"E V"
+Locate 10,1,Intg (E×100+0.5)÷100
+Locate 1,2,"N RPM"
+Locate 10,2,Intg (N×100+0.5)÷100
+Locate 1,3,"TE NM"
+Locate 10,3,Intg (C×100+0.5)÷100
+Locate 1,4,"PEM W"
+Locate 10,4,Intg (M×100+0.5)÷100
+Locate 1,5,"PEJE W"
+Locate 10,5,Intg (P×100+0.5)÷100
+Locate 1,6,"I A"
+Locate 10,6,Intg (L×100+0.5)÷100
+Locate 1,7,"ETA %"
+Locate 10,7,Intg (P÷(U×L)×100×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If O=4:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"TENSION REDUCIDA"
+Locate 3,2,"PAR CONSTANTE¹"
+Locate 3,3,"POTENCIA CTE²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→T
+If T>0:Then
+ClrText
+"U NUEVA V"?→A
+List 1[8]→J:List 1[9]→E:List 1[2]→R
+A–List 1[4]→V
+J→G
+1→Z
+If T=2:Then
+E×J→M
+If R=0:Then M÷V→G:IfEnd
+If R>0:Then
+V×V–4×R×M→H
+If H<0:Then 0→Z:IfEnd
+If Z=1:Then (V–√(H))÷(2×R)→G:IfEnd
+IfEnd
+IfEnd
+If Z=0:Then
+ClrText
+Locate 1,3,"SIN SOLUCION"
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If Z=1:Then
+A–G×R–List 1[4]→F
+List 1[7]×F÷E→N
+E÷(List 1[7]×6.28318530717959÷60)→K
+ClrText
+Locate 1,1,"IA NUEVA"
+Locate 10,1,Intg (G×100+0.5)÷100
+Locate 1,2,"E V"
+Locate 10,2,Intg (F×100+0.5)÷100
+Locate 1,3,"N RPM"
+Locate 10,3,Intg (N×100+0.5)÷100
+Locate 1,4,"N/N1"
+Locate 10,4,Intg (N÷List 1[7]×10000+0.5)÷10000
+Locate 1,5,"TE NM"
+Locate 10,5,Intg (K×G×100+0.5)÷100
+Locate 1,6,"PEM W"
+Locate 10,6,Intg (F×G×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+IfEnd
+If O=5:Then
+ClrText
+"IA ARR MAX A"?→A
+List 1[1]–List 1[4]→V
+V÷List 1[2]→D
+V÷A–List 1[2]→R
+If R<0:Then 0→R:IfEnd
+ClrText
+Locate 1,1,"IA DIR A"
+Locate 10,1,Intg (D×100+0.5)÷100
+Locate 1,2,"R ARR OHM"
+Locate 10,2,Intg (R×10000+0.5)÷10000
+Locate 1,3,"P R ARR W"
+Locate 10,3,Intg (R×A×A×100+0.5)÷100
+If List 1[9]>0:Then
+List 1[9]÷(List 1[7]×6.28318530717959÷60)→K
+Locate 1,4,"T ARR NM"
+Locate 10,4,Intg (K×A×100+0.5)÷100
+Locate 1,5,"T DIR NM"
+Locate 10,5,Intg (K×D×100+0.5)÷100
+Locate 1,6,"IAD/IAN"
+Locate 10,6,Intg (D÷List 1[8]×100+0.5)÷100
+IfEnd
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If O=6:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"MOTOR SERIE"
+Locate 3,2,"DESDE IA¹"
+Locate 3,3,"DESDE PAR²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→T
+If T>0:Then
+ClrText
+"U V"?→A
+"R TOTAL OHM"?→B
+"IA NOM A"?→C
+"N NOM RPM"?→D
+If T=1:Then "IA NUEVA A"?→F:IfEnd
+If T=2:Then "PAR NM"?→F:IfEnd
+D×6.28318530717959÷60→K
+(A–B×C)÷(C×K)→G
+If T=2:Then √(F÷G)→F:IfEnd
+A–B×F→E
+E÷(G×F)→H
+G×F×F→J
+H×60÷6.28318530717959→L
+ClrText
+Locate 1,1,"K VS/A"
+Locate 10,1,Intg (G×10000+0.5)÷10000
+Locate 1,2,"IA A"
+Locate 10,2,Intg (F×100+0.5)÷100
+Locate 1,3,"E V"
+Locate 10,3,Intg (E×100+0.5)÷100
+Locate 1,4,"N RPM"
+Locate 10,4,Intg (L×100+0.5)÷100
+Locate 1,5,"W RAD/S"
+Locate 10,5,Intg (H×100+0.5)÷100
+Locate 1,6,"TE NM"
+Locate 10,6,Intg (J×100+0.5)÷100
+Locate 1,7,"PEM W"
+Locate 10,7,Intg (J×H×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+If O=7:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"GEN COMPUESTO"
+Locate 3,2,"LARGA¹"
+Locate 3,3,"CORTA²"
+Locate 3,4,"DERIVACION³"
+While Y=1
+Locate 1,2," ":Locate 1,3," ":Locate 1,4," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 3→S:IfEnd
+If S>3:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=52:Then 3→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→T
+If T>0:Then
+ClrText
+"U V"?→A
+"I CARGA A"?→B
+"RA OHM"?→C
+0→D
+If T<3:Then "RS OHM"?→D:IfEnd
+"RD OHM"?→F
+"DU ESCOB V (0)"?→G
+A÷F→H
+If T=2:Then (A+B×D)÷F→H:IfEnd
+B+H→J
+A+J×(C+D)+G→K
+If T=2:Then A+B×D+J×C+G→K:IfEnd
+J→L
+If T=2:Then B→L:IfEnd
+ClrText
+Locate 1,1,"E V"
+Locate 10,1,Intg (K×100+0.5)÷100
+Locate 1,2,"IA A"
+Locate 10,2,Intg (J×100+0.5)÷100
+Locate 1,3,"IF DERIV"
+Locate 10,3,Intg (H×1000+0.5)÷1000
+Locate 1,4,"IF SERIE"
+Locate 10,4,Intg (L×100+0.5)÷100
+Locate 1,5,"P CARGA W"
+Locate 10,5,Intg (A×B×100+0.5)÷100
+Locate 1,6,"PEM W"
+Locate 10,6,Intg (K×J×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+WhileEnd
